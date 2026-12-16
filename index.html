@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cari Karir — Portal Informasi Lowongan Magang & Pekerjaan</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Menyertakan Library jQuery via CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <header id="beranda">
+    <div class="container header-wrap">
+      <div class="brand">
+        <h1>Cari<span>Karir</span></h1>
+        <p class="tagline">Portal Informasi Lowongan Magang &amp; Pekerjaan Terpercaya</p>
+      </div>
+      <nav aria-label="Navigasi Utama">
+        <ul>
+          <li><a href="#informasi">Informasi</a></li>
+          <li><a href="#daftar-lowongan">Daftar Lowongan</a></li>
+          <li><a href="#formulir-lowongan">Pasang Lowongan</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="informasi" class="hero-section">
+      <article class="hero-text">
+        <span class="badge-hero">Update Karir 2026/2027</span>
+        <h2>Temukan Peluang Magang dan Karir Impianmu</h2>
+        <p>
+          <strong>Cari Karir</strong> merupakan platform pusat informasi lowongan magang industri dan pekerjaan profesional bagi mahasiswa, lulusan baru, serta pencari kerja di Indonesia. Dapatkan rincian kualifikasi, lokasi penempatan, hingga tenggat waktu pendaftaran secara transparan.
+        </p>
+        <div class="hero-actions">
+          <a href="#daftar-lowongan" class="btn btn-primary">Lihat Lowongan</a>
+          <a href="#formulir-lowongan" class="btn btn-outline">Tambah Lowongan Baru</a>
+        </div>
+      </article>
+
+      <aside class="hero-media">
+        <svg viewBox="0 0 420 260" role="img" aria-label="Ilustrasi Portal Lowongan Kerja">
+          <rect x="10" y="10" width="400" height="240" rx="16" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+          <rect x="40" y="45" width="340" height="45" rx="8" fill="#ffffff"/>
+          <circle cx="65" cy="67" r="10" fill="#2563eb"/>
+          <rect x="88" y="60" width="140" height="14" rx="4" fill="#1e293b"/>
+          <rect x="300" y="58" width="60" height="18" rx="9" fill="#dcfce7"/>
+          
+          <rect x="40" y="105" width="340" height="45" rx="8" fill="#ffffff"/>
+          <circle cx="65" cy="127" r="10" fill="#0d9488"/>
+          <rect x="88" y="120" width="170" height="14" rx="4" fill="#1e293b"/>
+          <rect x="300" y="118" width="60" height="18" rx="9" fill="#dbeafe"/>
+
+          <rect x="40" y="165" width="340" height="45" rx="8" fill="#ffffff"/>
+          <circle cx="65" cy="187" r="10" fill="#f59e0b"/>
+          <rect x="88" y="180" width="120" height="14" rx="4" fill="#1e293b"/>
+          <rect x="300" y="178" width="60" height="18" rx="9" fill="#fef3c7"/>
+        </svg>
+      </aside>
+    </section>
+
+    <section id="daftar-lowongan" class="card-section">
+      <div class="section-header">
+        <div>
+          <h2>Daftar Lowongan Magang &amp; Pekerjaan</h2>
+          <p class="subtitle">Menampilkan informasi perusahaan, persyaratan, lokasi, dan tenggat pendaftaran.</p>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" id="btnMuatJson" class="btn btn-secondary">Muat Ulang Data</button>
+          <button type="button" id="btnTogglePanduan" class="btn btn-outline">Panduan Pelamar</button>
+        </div>
+      </div>
+
+      <article id="panelPanduan" class="info-box" style="display: none;">
+        <h3>Panduan Sebelum Melamar:</h3>
+        <ul>
+          <li>Pastikan membaca detail <strong>Persyaratan</strong> sebelum mengirimkan berkas lamaran.</li>
+          <li>Perhatikan tanggal <strong>Tenggat Pendaftaran</strong>; lowongan melewati tenggat ditandai kedaluwarsa.</li>
+          <li>Gunakan fitur pencarian atau filter kategori di bawah ini untuk menyaring posisi yang sesuai.</li>
+        </ul>
+      </article>
+
+      <div id="ajaxStatus" class="alert" role="status" aria-live="polite"></div>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="inputCari">Cari Posisi / Perusahaan:</label>
+          <input type="text" id="inputCari" placeholder="Ketik kata kunci (misal: Frontend, Tangerang)...">
+        </div>
+        <div class="filter-group">
+          <label for="filterKategori">Filter Kategori:</label>
+          <select id="filterKategori">
+            <option value="Semua">Semua Kategori</option>
+            <option value="Magang">Magang</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Part-Time">Part-Time</option>
+          </select>
+        </div>
+        <div class="stat-counter">
+          Total Ditampilkan: <strong id="jumlahData">0</strong> lowongan
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table id="tabelLowongan">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Posisi &amp; Perusahaan</th>
+              <th>Kategori</th>
+              <th>Lokasi</th>
+              <th>Persyaratan</th>
+              <th>Tenggat Pendaftaran</th>
+              <th>Kontak HRD</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyLowongan">
+          </tbody>
+        </table>
+      </div>
+      <p id="pesanKosong" class="empty-state" style="display: none;">
+        Tidak ada data lowongan yang sesuai dengan kriteria pencarian.
+      </p>
+    </section>
+
+    <section id="formulir-lowongan" class="card-section">
+      <div class="section-header">
+        <div>
+          <h2>Formulir Input Lowongan Baru</h2>
+          <p class="subtitle">Lengkapi data di bawah ini untuk mempublikasikan lowongan magang atau pekerjaan. Kolom bertanda <span class="req">*</span> wajib diisi.</p>
+        </div>
+      </div>
+
+      <div id="formNotifikasi" class="alert" style="display: none;" role="alert"></div>
+
+      <form id="formLowongan" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="posisi">Nama Posisi / Jabatan <span class="req">*</span></label>
+            <input type="text" id="posisi" name="posisi" placeholder="Contoh: Web Developer Intern">
+            <small class="error-msg" id="err-posisi"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="perusahaan">Nama Perusahaan <span class="req">*</span></label>
+            <input type="text" id="perusahaan" name="perusahaan" placeholder="Contoh: PT Maju Bersama">
+            <small class="error-msg" id="err-perusahaan"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="kategori">Jenis / Kategori <span class="req">*</span></label>
+            <select id="kategori" name="kategori">
+              <option value="">-- Pilih Kategori --</option>
+              <option value="Magang">Magang</option>
+              <option value="Full-Time">Full-Time</option>
+              <option value="Part-Time">Part-Time</option>
+            </select>
+            <small class="error-msg" id="err-kategori"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="lokasi">Lokasi Penempatan <span class="req">*</span></label>
+            <input type="text" id="lokasi" name="lokasi" placeholder="Contoh: Tangerang / Remote">
+            <small class="error-msg" id="err-lokasi"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email HRD / Rekrutmen <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="Contoh: hrd@perusahaan.co.id">
+            <small class="error-msg" id="err-email"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="telepon">Nomor Telepon / WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="telepon" name="telepon" placeholder="Contoh: 081234567890">
+            <small class="error-msg" id="err-telepon"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="tenggat">Tenggat Pendaftaran <span class="req">*</span></label>
+            <input type="date" id="tenggat" name="tenggat">
+            <small class="error-msg" id="err-tenggat"></small>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="persyaratan">Persyaratan &amp; Kualifikasi Utama <span class="req">*</span></label>
+            <textarea id="persyaratan" name="persyaratan" rows="3" placeholder="Tuliskan kualifikasi pendidikan, keahlian teknis, atau dokumen yang dibutuhkan..."></textarea>
+            <small class="error-msg" id="err-persyaratan"></small>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Simpan &amp; Publikasikan Lowongan</button>
+          <button type="reset" id="btnResetForm" class="btn btn-outline">Reset Formulir</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer id="kontak">
+    <div class="container footer-grid">
+      <div>
+        <h3>Cari Karir</h3>
+        <p>Membantu menghubungkan talenta muda dengan peluang magang dan karir terbaik.</p>
+      </div>
+      <div>
+        <h4>Kontak Layanan</h4>
+        <p>Email: info@Cari Karir.id</p>
+        <p>Telepon: (021) 555-0192 | Tangerang, Banten</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Cari Karir — Portal Informasi Lowongan Magang dan Pekerjaan.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

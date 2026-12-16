@@ -1,0 +1,46 @@
+[
+  {
+    "id": "LWG-001",
+    "posisi": "Frontend Web Developer (Magang)",
+    "perusahaan": "PT Teknologi Nusantara Digital",
+    "kategori": "Magang",
+    "lokasi": "Tangerang, Banten (Hybrid)",
+    "persyaratan": "Mahasiswa aktif/fresh graduate IT, menguasai HTML5, CSS3, JavaScript, dan dasar jQuery.",
+    "tenggat": "2026-12-30",
+    "email": "hrd@teknusantara.co.id",
+    "telepon": "081234567890"
+  },
+  {
+    "id": "LWG-002",
+    "posisi": "IT Support & System Admin",
+    "perusahaan": "CV Solusi Jaringan Mandiri",
+    "kategori": "Full-Time",
+    "lokasi": "Jakarta Barat (On-site)",
+    "persyaratan": "Minimal D3/S1 Teknik Informatika, memahami jaringan LAN/WAN, troubleshooting PC & server.",
+    "tenggat": "2027-01-10",
+    "email": "rekrutmen@solusijaringan.id",
+    "telepon": "082198765432"
+  },
+  {
+    "id": "LWG-003",
+    "posisi": "UI/UX Designer Intern",
+    "perusahaan": "Studio Kreatif Karya Muda",
+    "kategori": "Magang",
+    "lokasi": "Remote / WFH",
+    "persyaratan": "Mahir menggunakan Figma, memahami prinsip desain responsif, dan melampirkan portofolio.",
+    "tenggat": "2027-01-15",
+    "email": "talent@karyamuda.studio",
+    "telepon": "085611223344"
+  },
+  {
+    "id": "LWG-004",
+    "posisi": "Junior Backend Engineer",
+    "perusahaan": "PT FinTech Cakra Indonesia",
+    "kategori": "Full-Time",
+    "lokasi": "Jakarta Selatan (Hybrid)",
+    "persyaratan": "Pengalaman minimal 1 tahun dengan PHP/Node.js, REST API, dan database MySQL/PostgreSQL.",
+    "tenggat": "2027-01-20",
+    "email": "careers@fintechcakra.com",
+    "telepon": "081345678901"
+  }
+]
